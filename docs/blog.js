@@ -70,7 +70,7 @@ function render(post) {
     content.textContent = post.body;
   }
   article.replaceChildren(date, title, content);
-  blogImages.display(content);
+  if (typeof blogImages !== 'undefined') blogImages.display(content);
   const formulas = article.querySelectorAll('.formula');
   if (!formulas.length) return;
   typesetting = typesetting.then(async () => {

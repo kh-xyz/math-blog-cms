@@ -148,6 +148,7 @@ async function commit(original, post) {
     localStorage.setItem(demoKey, JSON.stringify(next.sort(latestFirst)));
     return { posts: next, id };
   }
+  if (typeof blogImages === 'undefined') throw Error('Reload the editor to finish updating. Nothing was published.');
   const images = await blogImages.attachments(post, original);
   const result = await request(images.length ? 'write-images' : 'write', {original, post, images});
   const copy = recent();
