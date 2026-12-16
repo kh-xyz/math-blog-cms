@@ -21,7 +21,7 @@ If you only want a static blog, you can edit [docs/posts.json](docs/posts.json) 
 
 ## Publish from the editor
 
-The GitHub App authorizes you. A small Cloudflare Worker verifies your numeric GitHub ID and writes a single file in your repository. Use your own app and Worker for each site. Your domain can stay where it is.
+The GitHub App authorizes you. A small Cloudflare Worker verifies your numeric GitHub ID and commits posts and attached images to your repository. Use your own app and Worker for each site. Your domain can stay where it is.
 
 ### 1. Register your GitHub App
 
@@ -104,6 +104,19 @@ Copy the **contents** of `docs/` into a separate directory such as `blog/` insid
 | Existing custom domain publishing from `/docs` | `https://example.org/blog/` | `docs/blog/posts.json` |
 
 Always append `editor.html` to **SITE_URL** for the exact GitHub callback. Set **REPO** to the repository that contains the blog files, and install the app there. For another static host, configure it to redeploy from that GitHub branch after each push. It must serve the JSON and JavaScript files unchanged over HTTPS.
+
+## Screenshots and images
+
+1. Put the cursor in the Markdown text. Paste a screenshot with **Ctrl+V** or **⌘V**, or click **Image…** to select PNG, JPEG or WebP files.
+2. Replace `Image` inside the square brackets with a short description. Leave the generated file path intact.
+3. Drag the bottom-right handle in the preview. Or focus the handle and use the arrow keys, with Shift for larger steps. Only width changes. The height follows the image proportions.
+4. Publish. The post and new images share one Git commit. Readers can tap a picture to enlarge it, then choose **Actual size** and pan. On screens up to 540 pixels wide, images set to at least 60% fill the reading column.
+
+Draft and demo images live in this browser's IndexedDB. Clearing site data removes local copies. Publishing stores images beside the archive in `media/`. Deleting a post keeps the published files because other posts may reference them. Do not publish private images.
+
+Images are re-encoded as static WebP (PNG fallback), up to 2560 pixels on the longest side. Limits are 20 MiB per input, 3 MB per converted file and 12 new images totalling up to 8 MB per publication. Publish in batches if necessary.
+
+**Upgrading an existing install?** Redeploy the updated Worker as well as the frontend, including `images.js`. Keep your existing settings and posts. No additional GitHub permissions are required.
 
 ## Writing and customization
 
