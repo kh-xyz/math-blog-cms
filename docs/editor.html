@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Write · Math notes</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/blog.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/dist/markdown-it.min.js" integrity="sha384-VjNpj0uWy3ya2VFiHXeS6MxjLjWGb1mSZTNAF0xfbZguX+9CXmTkYSmOxEyUWJ9S" crossorigin="anonymous"></script>
+  <script defer src="config.js"></script>
+  <script defer src="blog.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"></script>
+  <script defer src="cms.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <main class="desk" inert>
+    <nav>
+      <a href="index.html">← Blog</a>
+      <button id="login" class="link">Sign in with GitHub</button>
+    </nav>
+    <p id="message" role="status"></p>
+    <header>
+      <h1>Write</h1>
+      <select aria-label="Choose a post" id="choose"><option value="">New post</option></select>
+    </header>
+    <div class="fields">
+      <input id="title" aria-label="Title" placeholder="Post title" required>
+      <input id="date" aria-label="Publication date" type="date" required>
+    </div>
+    <div id="panes">
+      <section>
+        <div class="toolbar" aria-label="Insert">
+          <button data-tool="heading">Heading</button>
+          <button data-tool="inline">\(x\)</button>
+          <button data-tool="display">\[ … \]</button>
+          <button data-tool="theorem">Theorem</button>
+          <button data-tool="proof">Proof</button>
+          <button data-tool="link">Link</button>
+        </div>
+        <textarea id="body" aria-label="Markdown source" placeholder="Write in Markdown. Use \(x\) for inline maths and \[ … \] for a displayed equation."></textarea>
+      </section>
+      <section class="preview">
+        <div class="toolbar"><strong>Preview</strong><span id="count"></span></div>
+        <article id="post"></article>
+      </section>
+    </div>
+    <footer>
+      <span id="saved" role="status"></span>
+      <div class="actions">
+        <button id="discard">Discard draft</button>
+        <button id="remove" hidden>Delete post</button>
+        <button id="publish">Publish</button>
+      </div>
+    </footer>
+    <details>
+      <summary>Writing mathematics</summary>
+      <p>Use <code>## Section</code>, <code>**bold**</code>, <code>*italics*</code> and blank lines between paragraphs. Select text before using a toolbar button to wrap it. Ctrl or ⌘ + S saves a local draft.</p>
+      <p>Write inline mathematics as <code>\(x_i\)</code> or <code>$x_i$</code>. Display equations with <code>\[ … \]</code> or <code>$$ … $$</code>. For example</p>
+      <pre>\[
+\begin{aligned}
+  \int_M d\omega &amp;= \int_{\partial M}\omega \\
+                 &amp;= 0 \quad (\partial M=\varnothing).
+\end{aligned}
+\]</pre>
+      <p>Drafts are saved on this browser only. In demo mode, changes stay in this browser. With GitHub connected, every publication or deletion creates a commit.</p>
+    </details>
+  </main>
+</body>
+</html>

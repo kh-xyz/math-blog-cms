@@ -1,0 +1,8 @@
+[
+  {
+    "id": "area-from-the-boundary",
+    "date": "2026-01-01",
+    "title": "Measuring area from the boundary",
+    "body": "How much can we learn about a region by walking around its edge? Let \\(D\\) be a disk of radius \\(r>0\\), centred at the origin and oriented by \\(dx\\wedge dy\\).\n\n## A differential form for area\n\nSet \\(\\omega=\\tfrac12(x\\,dy-y\\,dx)\\). Then \\(d\\omega=dx\\wedge dy\\), so Stokes’ theorem gives\n\n\\[\n\\operatorname{area}(D)=\\int_D d\\omega=\\int_{\\partial D}\\omega.\n\\]\n\nParametrise the boundary counterclockwise by \\(\\gamma(t)=(r\\cos t,r\\sin t)\\) for \\(0\\leq t\\leq 2\\pi\\). Pulling back the form gives\n\n\\[\n\\begin{aligned}\n\\gamma^*\\omega &= \\tfrac12 r^2(\\cos^2 t+\\sin^2 t)\\,dt \\\\\n&= \\tfrac12 r^2\\,dt.\n\\end{aligned}\n\\]\n\nThus the boundary integral is \\(\\pi r^2\\).\n\n**Exercise.** Replace the circle by an ellipse with semiaxes \\(a,b>0\\). Which part of the computation changes?"
+  }
+]

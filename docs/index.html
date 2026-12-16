@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Blog · Math notes</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/blog.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/dist/markdown-it.min.js" integrity="sha384-VjNpj0uWy3ya2VFiHXeS6MxjLjWGb1mSZTNAF0xfbZguX+9CXmTkYSmOxEyUWJ9S" crossorigin="anonymous"></script>
+  <script defer src="config.js"></script>
+  <script defer src="blog.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"></script>
+  <script defer src="cms.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <main class="column">
+    <nav><a id="home" hidden>Home</a><div class="actions">
+      <a id="new" href="editor.html" hidden>New post</a>
+      <button id="login" class="link">Sign in with GitHub</button>
+    </div></nav>
+    <p id="message" role="status"></p>
+    <h1 id="blog-title">Math notes</h1>
+    <ol id="archive" aria-label="All posts"></ol>
+    <hr>
+    <p id="status" role="status">Loading posts…</p>
+    <div class="actions" id="tools" hidden>
+      <a id="edit">Edit post</a>
+      <button id="remove" class="link">Delete post</button>
+    </div>
+    <article id="post"></article>
+    <footer><a href="#archive">All posts ↑</a></footer>
+  </main>
+</body>
+</html>

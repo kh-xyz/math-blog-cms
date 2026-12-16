@@ -1,0 +1,63 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #242319; line-height: 1.6 }
+main { margin: 2rem auto 5rem; width: calc(100% - 2.5rem) }
+.column { max-width: 680px }
+.desk { max-width: 1260px }
+nav, header, footer, .toolbar, .fields, .actions {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .55rem;
+}
+a, .link { color: #182b91; text-underline-offset: .17em }
+a:hover, .link:hover { color: #802c13 }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance }
+h1 { margin: 1em 0 .45em; font-size: 2.15rem }
+h2 { font-size: 1.68rem; margin: .25em 0 1em }
+.note, time, #count, #saved { color: #595741; font-size: .94rem }
+#archive { list-style: none; padding: 0; margin: 1.75rem 0 }
+#archive li { display: grid; grid-template-columns: 10rem 1fr; gap: .75rem; margin: .5em 0; overflow-wrap: anywhere }
+[aria-current] { color: inherit; text-decoration: none; font-weight: bold }
+hr, footer, .toolbar { border: 0; border-top: 1px solid #bcbb99; padding-top: 1rem; margin: 1.6rem 0 0 }
+article { font-size: 1.09rem; line-height: 1.68; overflow-wrap: anywhere }
+article h3 { margin-top: 1.6em; font-size: 1.35rem }
+article img { max-width: 100% }
+pre, mjx-container[display=true], table { display: block; overflow-x: auto; padding: .35rem 0 }
+pre { font-size: .94rem }
+blockquote { border-left: 3px solid #82815e; padding-left: 1rem; margin: 1em 0 }
+input, textarea, select, button {
+  font: inherit; color: inherit; border: 1px solid #969574;
+  background: #fffef480; border-radius: 3px; padding: .35rem .65rem; max-width: 100%;
+}
+button, select, summary { cursor: pointer }
+button:hover { background: #e8e8c9 }
+button:disabled { opacity: .6; cursor: wait }
+.link { text-decoration: underline; padding: 0; background: none; border: none }
+#publish { background: #242319; color: beige; padding-inline: 1.4rem }
+#publish:hover { background: #49482f }
+#title { flex: 1 1 15rem; min-width: 0 }
+#title { font-size: 1.25rem; font-weight: bold }
+header { margin: 1.5rem 0 1rem }
+header h1 { margin: 0 }
+#choose { width: min(100%, 25rem) }
+#panes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem }
+#panes section { min-width: 0 }
+.toolbar { justify-content: flex-start; margin: 1rem 0 .6rem; padding: 0; border: none; min-height: 2rem; font-size: .92rem }
+.toolbar button { padding: .15rem .45rem }
+.preview .toolbar { justify-content: space-between }
+textarea, .preview article { height: 58vh; min-height: 20rem; overflow: auto }
+textarea { display: block; width: 100%; padding: 1rem; font: 1rem/1.65 Consolas, monospace; resize: vertical }
+.preview article { padding-right: .55rem }
+details { margin-top: 1.5rem; max-width: 680px }
+#message:empty { display: none }
+#message { border-left: 3px solid #82815e; padding-left: 1rem; overflow-wrap: anywhere }
+[hidden] { display: none !important }
+@media (max-width: 850px) {
+  #panes { display: block }
+  .preview article { height: auto; min-height: 0 }
+  main { margin-top: 1rem }
+  #archive li { display: block; margin-bottom: .85rem }
+  time { display: block }
+  textarea { height: 43vh; min-height: 14rem }
+}
+
+.demo { background: #e6e5c4; padding: .5rem; font-size: .94rem; text-align: center }
+#tools { margin: .6rem 0 }
