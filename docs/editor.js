@@ -86,6 +86,7 @@ const snippets = {
   display: ['\\[\n', 'x', '\n\\]'],
   theorem: ['**Theorem.** *', 'Statement', '*\n'],
   proof: ['**Proof.** ', 'Argument', ' \\(\\square\\)\n'],
+  footnote: ['\\footnote{', 'Note', '}'],
   link: ['[', 'text', '](https://)']
 };
 for (const button of document.querySelectorAll('[data-tool]')) button.onclick = () => {
@@ -94,7 +95,7 @@ for (const button of document.querySelectorAll('[data-tool]')) button.onclick = 
   const start = body.selectionStart;
   const end = body.selectionEnd;
   const selection = body.value.slice(start, end) || fallback;
-  const block = !['link','inline'].includes(tool);
+  const block = !['link','inline','footnote'].includes(tool);
   const prefix = block && start && !body.value.slice(0,start).endsWith('\n\n') ? '\n\n' : '';
   const offset = start + prefix.length + before.length;
   body.focus();

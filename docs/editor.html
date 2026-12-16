@@ -6,14 +6,14 @@
   <meta name="referrer" content="no-referrer">
   <title>Write · Math notes</title>
   <link rel="stylesheet" href="styles/main.css">
-  <link rel="stylesheet" href="styles/blog.css?v=images1">
+  <link rel="stylesheet" href="styles/blog.css?v=notes1">
   <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/dist/markdown-it.min.js" integrity="sha384-VjNpj0uWy3ya2VFiHXeS6MxjLjWGb1mSZTNAF0xfbZguX+9CXmTkYSmOxEyUWJ9S" crossorigin="anonymous"></script>
   <script defer src="config.js"></script>
-  <script defer src="blog.js?v=images1"></script>
+  <script defer src="blog.js?v=notes1"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"></script>
-  <script defer src="images.js?v=images1"></script>
-  <script defer src="cms.js?v=images1"></script>
-  <script defer src="editor.js"></script>
+  <script defer src="images.js?v=notes1"></script>
+  <script defer src="cms.js?v=notes1"></script>
+  <script defer src="editor.js?v=notes1"></script>
 </head>
 <body>
   <main class="desk" inert>
@@ -39,6 +39,7 @@
           <button data-tool="theorem">Theorem</button>
           <button data-tool="proof">Proof</button>
           <button data-tool="link">Link</button>
+          <button data-tool="footnote">Footnote</button>
           <button id="image-add" title="Insert an image from this device">Image…</button>
           <input id="image-files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
         </div>
@@ -57,9 +58,10 @@
         <button id="publish">Publish</button>
       </div>
     </footer>
-    <p class="note" id="image-tip">Paste a screenshot into the text or choose <b>Image…</b>. Drag the corner in Preview to resize. Replace “Image” between the brackets with a description.</p>
+    <p class="note" id="image-tip">Paste a screenshot into the text or choose <b>Image…</b>. Drag the corner in Preview to resize. Choose alignment and add a caption below the image. Replace “Image” between the brackets with a description.</p>
     <details>
       <summary>Writing mathematics</summary>
+      <p>Use <b>Footnote</b> or write <code>\footnote{See [the paper](https://example.org) for details.}</code> in the text. Notes are numbered in order and can include math.</p>
       <p>Use <code>## Section</code>, <code>**bold**</code>, <code>*italics*</code> and blank lines between paragraphs. Select text before using a toolbar button to wrap it. Ctrl or ⌘ + S saves a local draft.</p>
       <p>Write inline mathematics as <code>\(x_i\)</code> or <code>$x_i$</code>. Display equations with <code>\[ … \]</code> or <code>$$ … $$</code>. For example</p>
       <pre>\[

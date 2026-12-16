@@ -53,6 +53,56 @@ if (md) {
     };
   }
 }
+
+// Consume balanced braces before Markdown treats the backslash as an escape.
+md?.inline.ruler.before('escape', 'footnote', (state, silent) => {
+  const {src, pos, posMax, env} = state;
+  if (!env.notes || state.linkLevel || !src.startsWith('\\footnote{', pos)) return false;
+  const start = pos + 10;
+  let depth = 1, end = start;
+  for (; end < posMax; end++) {
+    if (src[end] === '\\') { end++; continue; }
+    if (src[end] === '{') depth++;
+    if (src[end] === '}' && --depth === 0) break;
+  }
+  if (end >= posMax || end === start) return false;
+  if (!silent) state.push('footnote', '', 0).content = src.slice(start, end);
+  state.pos = end + 1;
+  return true;
+});
+if (md) md.renderer.rules.footnote = (tokens, i, options, env) => {
+  const n = env.notes.push(tokens[i].content);
+  return '<sup class="note-ref"><a id="ref-' + n + '" href="#note-' + n +
+    '" role="doc-noteref" aria-label="Footnote ' + n + '">' + n + '</a></sup>';
+};
+
+function renderBody(content, text) {
+  const notes = [];
+  content.innerHTML = md.render(text, {notes});
+  if (!notes.length) return;
+  const section = document.createElement('section');
+  section.className = 'footnotes';
+  section.setAttribute('aria-label', 'Footnotes');
+  const list = document.createElement('ol');
+  notes.forEach((note, i) => {
+    const n = i + 1;
+    const item = document.createElement('li');
+    item.id = 'note-' + n;
+    item.tabIndex = -1;
+    // Keep Markdown's URL validation and math rules inside the note.
+    const url = /^https?:\/\/[^\s<>]+$/i.test(note.trim());
+    item.innerHTML = md.renderInline(url ? '<' + note.trim() + '>' : note);
+    const back = document.createElement('a');
+    back.href = '#ref-' + n;
+    back.textContent = '↩';
+    back.setAttribute('aria-label', 'Back to reference ' + n);
+    item.append(' ', back);
+    list.append(item);
+  });
+  section.append(list);
+  content.append(section);
+}
+
 let typesetting = Promise.resolve();
 function render(post) {
   const article = byId('post');
@@ -63,7 +113,7 @@ function render(post) {
   const content = document.createElement('div');
   if (md) {
     title.innerHTML = md.renderInline(post.title || 'Untitled');
-    content.innerHTML = md.render(post.body);
+    renderBody(content, post.body);
   } else {
     title.textContent = post.title;
     content.style.whiteSpace = 'pre-wrap';

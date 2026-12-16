@@ -105,12 +105,23 @@ Copy the **contents** of `docs/` into a separate directory such as `blog/` insid
 
 Always append `editor.html` to **SITE_URL** for the exact GitHub callback. Set **REPO** to the repository that contains the blog files, and install the app there. For another static host, configure it to redeploy from that GitHub branch after each push. It must serve the JSON and JavaScript files unchanged over HTTPS.
 
+## Footnotes
+
+Click **Footnote** or type an inline note after the relevant phrase.
+
+```markdown
+The result follows by Stokes' theorem.\footnote{See [the proof](https://example.org/proof) for the case $n^{2}=4$.}
+```
+
+Notes automatically follow the order of the references. Click a superscript to jump to its note at the end of the article and **↩** to return. You can also put a single HTTPS URL inside the braces. Keep each note within one paragraph.
+
 ## Screenshots and images
 
 1. Put the cursor in the Markdown text. Paste a screenshot with **Ctrl+V** or **⌘V**, or click **Image…** to select PNG, JPEG or WebP files.
 2. Replace `Image` inside the square brackets with a short description. Leave the generated file path intact.
 3. Drag the bottom-right handle in the preview. Or focus the handle and use the arrow keys, with Shift for larger steps. Only width changes. The height follows the image proportions.
-4. Publish. The post and new images share one Git commit. Readers can tap a picture to enlarge it, then choose **Actual size** and pan. On screens up to 540 pixels wide, images set to at least 60% fill the reading column.
+4. Choose **Center** (the default) or **Left** below the image in Preview. Add an optional plain-text caption in the adjacent field. The description in square brackets remains separate for screen readers.
+5. Publish. The post and new images share one Git commit. Readers can tap a picture to enlarge it, then choose **Actual size** and pan. On screens up to 540 pixels wide, images set to at least 60% fill the reading column.
 
 Draft and demo images live in this browser's IndexedDB. Clearing site data removes local copies. Publishing stores images beside the archive in `media/`. Deleting a post keeps the published files because other posts may reference them. Do not publish private images.
 

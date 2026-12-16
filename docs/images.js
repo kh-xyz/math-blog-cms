@@ -3,7 +3,7 @@
 // Uploaded images use ordinary Markdown links. The fragment stores a percentage
 // of the text column. Only the width changes, never the natural height ratio.
 const blogImages = (() => {
-  const pattern = /^(media\/[a-f0-9]{32}\.(?:webp|png))(?:#width=(\d{1,3}))?$/;
+  const pattern = /^(media\/[a-f0-9]{32}\.(?:webp|png))(?:#width=(\d{1,3})(&align=left)?)?$/;
   const column = byId('post');
   const source = byId('body');
   const clamp = n => Math.max(10, Math.min(100, Math.round(n)));
@@ -67,7 +67,7 @@ const blogImages = (() => {
     dialog.showModal();
   }
 
-  function resizeBox(box, path, index, width) {
+  function resizeBox(box, path, index, width, caption) {
     const handle = document.createElement('span');
     handle.className = 'resize-grip';
     handle.tabIndex = 0;
@@ -77,6 +77,22 @@ const blogImages = (() => {
     handle.setAttribute('aria-valuemax','100');
     handle.title = 'Drag to resize or use the arrow keys';
     box.append(handle);
+
+    const tools = document.createElement('span');
+    tools.className = 'figure-tools';
+    const align = document.createElement('select');
+    align.setAttribute('aria-label', 'Image alignment');
+    align.add(new Option('Center', 'center'));
+    align.add(new Option('Left', 'left'));
+    align.value = box.classList.contains('align-left') ? 'left' : 'center';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'Add a caption…';
+    input.setAttribute('aria-label', 'Image caption');
+    input.value = caption.textContent;
+    tools.append(align, input);
+    caption.after(tools);
+    align.onchange = input.oninput = () => apply(width);
     let drag;
     function paint(value) {
       box.style.width = value + '%';
@@ -85,12 +101,21 @@ const blogImages = (() => {
     }
     function apply(value) {
       if (source.disabled || busy) return paint(width);
-      const positions = [...source.value.matchAll(/\((media\/[a-f0-9]{32}\.(?:webp|png))(?:#width=\d{1,3})?\)/g)]
+
+      const positions = [...source.value.matchAll(/\]\((media\/[a-f0-9]{32}\.(?:webp|png))(?:#width=\d{1,3}(?:&align=left)?)?(?: "(?:\\.|[^"\\])*")?\)/g)]
         .filter(m => m[1] === path);
       const match = positions[index];
-      if (!match) return paint(width);
-      const pos = match.index + 1 + path.length;
-      source.setRangeText('#width=' + value, pos, match.index + match[0].length - 1, 'preserve');
+      if (!match) {
+        report(Error('Cannot locate this image in Markdown. Check the image syntax.'));
+        return paint(width);
+      }
+      const left = align.value === 'left';
+      const title = input.value.replace(/[\\"]/g, '\\$&').replace(/&/g, '&amp;');
+      const suffix = '#width=' + value + (left ? '&align=left' : '') + (title ? ' "' + title + '"' : '');
+      const pos = match.index + 2 + path.length;
+      source.setRangeText(suffix, pos, match.index + match[0].length - 1, 'preserve');
+      box.classList.toggle('align-left', left);
+      caption.textContent = input.value;
       width = value;
       paint(value);
       dirty = true;
@@ -107,7 +132,7 @@ const blogImages = (() => {
     };
     handle.onpointermove = e => {
       if (!drag || !handle.hasPointerCapture(e.pointerId)) return;
-      drag.value = clamp(drag.start * (1 + 2 * (e.clientX - drag.x) / drag.pixels));
+      drag.value = clamp(drag.start * (1 + (align.value === 'left' ? 1 : 2) * (e.clientX - drag.x) / drag.pixels));
       paint(drag.value);
     };
     handle.onpointerup = () => {
@@ -134,7 +159,7 @@ const blogImages = (() => {
     activeUrls.clear();
     const seen = new Map();
     for (const img of content.querySelectorAll('img[data-media]')) {
-      const [,path,size] = img.dataset.media.match(pattern);
+      const [,path,size,left] = img.dataset.media.match(pattern);
       const width = clamp(Number(size || 100));
       const box = document.createElement('span');
       box.className = 'post-image';
@@ -142,11 +167,17 @@ const blogImages = (() => {
       if (width >= 60) box.classList.add('wide-image');
       img.replaceWith(box);
       box.append(img);
+      if (left) box.classList.add('align-left');
+      const caption = document.createElement('span');
+      caption.className = 'figure-caption';
+      caption.textContent = img.title;
+      img.removeAttribute('title');
+      box.after(caption);
       img.draggable = false;
       if (source) {
         const index = seen.get(path) || 0;
         seen.set(path, index + 1);
-        resizeBox(box, path, index, width);
+        resizeBox(box, path, index, width, caption);
       } else {
         img.tabIndex = 0;
         img.setAttribute('role','button');
